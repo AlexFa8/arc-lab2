@@ -1,0 +1,15 @@
+services:
+  server:
+    build: ./server
+    ports:
+      - "5000:5000"
+    environment:
+      - LOG_LEVEL=INFO
+  client:
+    build: ./client
+    depends_on:
+      - server
+    stdin_open: true
+    tty: true
+    environment:
+      - SERVER_URL=http://server:5000
